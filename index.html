@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Nancy ❤️</title>
+
+<style>
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+background:linear-gradient(135deg,#ffd6e0,#ffeaf4);
+text-align:center;
+overflow:hidden;
+}
+
+/* Floating Hearts */
+.heart{
+position:fixed;
+color:#ff4d6d;
+animation: float 6s linear infinite;
+font-size:20px;
+}
+@keyframes float{
+from{transform:translateY(100vh);opacity:1;}
+to{transform:translateY(-10vh);opacity:0;}
+}
+
+/* Loading Screen */
+#loadingScreen{
+display:none;
+position:fixed;
+width:100%;
+height:100%;
+background:linear-gradient(135deg,#ff4d6d,#ff85a2);
+color:white;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+font-size:28px;
+z-index:999;
+}
+
+#loginBox{ margin-top:150px; }
+.container{ display:none; margin-top:40px; }
+
+.box{
+background:white;
+padding:35px;
+border-radius:20px;
+display:inline-block;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* Love Meter */
+#loveMeter{
+font-size:20px;
+color:#ff4d6d;
+margin-top:10px;
+}
+
+/* Gift Page */
+#giftPage{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:linear-gradient(135deg,#ff4d6d,#ff85a2);
+color:white;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+z-index:999;
+}
+
+.giftBox{
+width:130px;
+height:130px;
+background:white;
+border-radius:20px;
+display:inline-flex;
+justify-content:center;
+align-items:center;
+font-size:60px;
+margin:20px;
+cursor:pointer;
+transition:0.3s;
+}
+.giftBox:hover{ transform:scale(1.1); }
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:25px;
+font-size:16px;
+cursor:pointer;
+margin:10px;
+}
+
+.yes{background:#ff4d6d;color:white;}
+.no{background:gray;color:white;}
+
+#loveMsg{
+display:none;
+font-size:22px;
+color:#ff4d6d;
+margin-top:20px;
+cursor:pointer;
+}
+
+#letter{
+display:none;
+background:#fff0f5;
+padding:20px;
+border-radius:15px;
+margin-top:20px;
+white-space:pre-line;
+}
+
+/* Surprise Page */
+#surprisePage{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:linear-gradient(135deg,#ff4d6d,#ff85a2);
+color:white;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+padding:30px;
+z-index:999;
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Soft Romantic Sound Effects -->
+<audio id="correctSound" src="https://assets.mixkit.co/active_storage/sfx/2013/2013-preview.mp3"></audio>
+<audio id="wrongSound" src="https://assets.mixkit.co/active_storage/sfx/294/294-preview.mp3"></audio>
+
+<!-- Background Music -->
+<audio autoplay loop>
+<source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3">
+</audio>
+
+<div id="loadingScreen">💖 Unlocking Love... 💖</div>
+
+<canvas id="fireworks"></canvas>
+
+<!-- Gift Page -->
+<div id="giftPage">
+<h1>Choose Your Gift 🎁</h1>
+
+<div>
+<div class="giftBox" onclick="openSurprise()">💌</div>
+<div class="giftBox" onclick="showRing()">💍</div>
+</div>
+
+<p id="ringMsg" style="max-width:400px;font-size:20px;"></p>
+
+<button onclick="closeGift()">Back ❤️</button>
+</div>
+
+<!-- Surprise Page (UNCHANGED MESSAGE) -->
+<div id="surprisePage">
+<h1>💖 Happy Valentine's Day To You 💖</h1>
+<p style="max-width:500px;font-size:18px;">
+It’s been 26 days… aur sach bolu toh mujhe pata hi nahi chala kab baatein routine se thodi zyada special ho gayi ❤️ Aap dheere dheere meri ek pyari si habit ban rahi ho… 
+
+aur yeh feeling mujhe bahut pasand hai 🥰
+Din normal hota hai, par jab aapse baat ho jaati hai na, toh sab thoda better lagne lagta hai. Mujhe bahut accha lagta hai jab aap meri choti choti baatein notice karti ho… aur jab aap “accha ji” bolti ho, usme ek alag hi warmth aur comfort hota hai 💫
+Mujhe future nahi pata… par itna zaroor pata hai ki jo hum build kar rahe hain, woh genuine hai… slow, natural aur bina kisi force ke 🤍
+
+Happy Valentine’s Day once again 💖
+— Your Subhrant 🫶
+</p>
+<button onclick="closeSurprise()">Back ❤️</button>
+</div>
+
+<!-- Login -->
+<div id="loginBox">
+<h2>Enter Password ❤️</h2>
+<input type="password" id="pass">
+<button onclick="checkPass()">Enter</button>
+</div>
+
+<!-- Main Page -->
+<div class="container" id="mainContent" style="display:none;">
+<div class="box">
+<h1>Happy Valentine's Day ❤️</h1>
+<h3>Nancy🥺</h3>
+
+<p>Will you stay with me forever?</p>
+
+<button class="yes" onclick="sayYes()">Yes ❤️</button>
+<button class="no" onmouseover="moveNo()">No 😜</button>
+
+<div id="loveMeter"></div>
+
+<button onclick="startLetter()">Open Letter for Nancy💌</button>
+<div id="letter"></div>
+
+</div>
+</div>
+
+<script>
+
+/* Floating Hearts */
+setInterval(()=>{
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(Math.random()*20+15)+"px";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),6000);
+},400);
+
+/* Password */
+function checkPass(){
+if(document.getElementById("pass").value==="Shubbu"){
+document.getElementById("correctSound").play();
+document.getElementById("loginBox").style.display="none";
+document.getElementById("loadingScreen").style.display="flex";
+
+setTimeout(()=>{
+document.getElementById("loadingScreen").style.display="none";
+document.getElementById("mainContent").style.display="block";
+generateLoveMeter();
+},2000);
+
+}else{
+document.getElementById("wrongSound").play();
+alert("Wrong Password 😜");
+}
+}
+
+/* Love Meter 80+ */
+function generateLoveMeter(){
+let percent=Math.floor(Math.random()*20)+80;
+document.getElementById("loveMeter").innerHTML="❤️ Love Meter : "+percent+"%";
+}
+
+/* YES Button → Gift Page */
+function sayYes(){
+document.getElementById("giftPage").style.display="flex";
+startFireworks();
+}
+
+function closeGift(){
+document.getElementById("giftPage").style.display="none";
+}
+
+/* Ring Gift */
+function showRing(){
+document.getElementById("ringMsg").innerHTML=
+"💍 This ring is a promise of forever ❤️";
+}
+
+/* Surprise Page */
+function openSurprise(){
+document.getElementById("giftPage").style.display="none";
+document.getElementById("surprisePage").style.display="flex";
+}
+
+function closeSurprise(){
+document.getElementById("surprisePage").style.display="none";
+}
+
+/* Letter (UNCHANGED) */
+let letterText=`My Dearest Nancy,
+
+You are my happiness, my peace, and my biggest blessing.
+Every moment with you feels magical.
+I promise to be with you, protect you, and stay beside you forever ❤️
+
+— Your Subhrant 😘`;
+
+let index=0;
+function startLetter(){
+let letter=document.getElementById("letter");
+letter.style.display="block";
+letter.innerHTML="";
+index=0;
+typeWriter();
+}
+
+function typeWriter(){
+if(index < letterText.length){
+document.getElementById("letter").innerHTML += letterText.charAt(index);
+index++;
+setTimeout(typeWriter,40);
+}
+}
+
+/* Fireworks */
+let canvas=document.getElementById("fireworks");
+let ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+let particles=[];
+
+function startFireworks(){
+for(let i=0;i<120;i++){
+particles.push({
+x:canvas.width/2,
+y:canvas.height/2,
+dx:(Math.random()-0.5)*8,
+dy:(Math.random()-0.5)*8,
+life:100
+});
+}
+animate();
+}
+
+function animate(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+particles.forEach(p=>{
+ctx.beginPath();
+ctx.arc(p.x,p.y,3,0,Math.PI*2);
+ctx.fillStyle="white";
+ctx.fill();
+p.x+=p.dx;
+p.y+=p.dy;
+p.life--;
+});
+particles=particles.filter(p=>p.life>0);
+if(particles.length>0) requestAnimationFrame(animate);
+}
+
+/* No Button Escape */
+function moveNo(){
+let btn=document.querySelector(".no");
+let x=Math.random()*300-150;
+let y=Math.random()*300-150;
+btn.style.transform=`translate(${x}px,${y}px)`;
+}
+
+</script>
+</body>
+</html>
